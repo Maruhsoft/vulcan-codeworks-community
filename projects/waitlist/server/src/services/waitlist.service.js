@@ -18,6 +18,12 @@ export function createWaitlistService(repository) {
         throw new DuplicateEmailError();
       }
 
+      // TODO (LEARN — BUSINESS RULES):
+      // Add a rule such as preventing registrations when the waitlist is
+      // paused or has reached a configured capacity. Decide how the service
+      // obtains that setting, define a meaningful error, and test both paths.
+      // Keep this rule here rather than putting it in the React component.
+
       return repository.create({
         name: name.trim(),
         email: normalizedEmail
