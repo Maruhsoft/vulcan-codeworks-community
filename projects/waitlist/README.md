@@ -9,11 +9,12 @@ This is intentionally **not a finished product**. Source files contain `TODO (LE
 ## Start here
 
 1. [Clone and setup](docs/GETTING-STARTED.md)
-2. [Understand the architecture](docs/ARCHITECTURE.md)
-3. [Follow a request](docs/USER-FLOW.md)
-4. [Work through the guided gaps](docs/LEARNING-EXERCISES.md)
-5. [Review the API](docs/API-REFERENCE.md)
-6. [Explore the technology resources](docs/RESOURCES.md)
+2. [Review the visual wireframe](docs/WIREFRAME.md)
+3. [Understand the architecture](docs/ARCHITECTURE.md)
+4. [Follow a request](docs/USER-FLOW.md)
+5. [Work through the guided gaps](docs/LEARNING-EXERCISES.md)
+6. [Review the API](docs/API-REFERENCE.md)
+7. [Explore the technology resources](docs/RESOURCES.md)
 
 ## What already works
 
@@ -64,7 +65,7 @@ Open the URL printed by Vite (normally http://localhost:5173). The API runs on h
 projects/waitlist/
 ├── client/                 # React user interface
 ├── server/                 # Express API and SQLite persistence
-└── docs/                   # Setup, architecture, and guided exercises
+└── docs/                   # Setup, diagrams, and guided exercises
 ```
 
 ## Learning conventions
