@@ -1,68 +1,49 @@
-# Feature-by-Feature Implementation Guide
+# Guided Implementation
 
 **Author:** Vulcan CodeWorks
 
-Follow the path of a request through the system. The comments in each source file explain the responsibility and why it belongs in that layer.
+This project is a working baseline with deliberately reserved implementation gaps. Search the source for `TODO (LEARN)`. These comments mark places where you can add a capability while learning a specific concept.
 
-## 1. Configuration and database
+Do not remove working behaviour just to create an exercise. Implement each gap in small steps and keep the application runnable.
 
-Start with `server/.env.example`, `src/config/env.js`, and `src/config/database.js`. Environment variables keep deployment settings out of source. The database module opens SQLite and creates the table for this teaching baseline.
+For the ordered exercise list, acceptance criteria, and verification steps, see [Learning Exercises](LEARNING-EXERCISES.md).
 
-Exercise: change the port in `.env` and restart the server.
+## Follow one request
 
-## 2. Data shape and persistence
+When someone joins the waitlist, follow this path:
 
-Read `models/waitlist-entry.js` and `repositories/waitlist.repository.js`. The model maps a row to a predictable object. The repository owns SQL.
+```text
+React form
+  → frontend API service
+  → Express route
+  → validation middleware
+  → controller
+  → application service
+  → repository
+  → SQLite database
+```
 
-Exercise: add a field to the data shape and persistence. In a deployed app, use a versioned migration rather than silently changing a live schema.
+Each layer has one main responsibility:
 
-## 3. Application rule
+- **Component:** form state and user interaction.
+- **API service:** HTTP requests and response handling.
+- **Route:** connects a URL and HTTP method to middleware and a controller.
+- **Middleware:** cross-cutting request processing such as validation.
+- **Controller:** translates HTTP requests and outcomes.
+- **Service:** applies application rules.
+- **Repository:** reads and writes persistent data.
+- **Database:** stores the records.
 
-Read `services/waitlist.service.js`. It normalizes email, checks for duplicates, and creates an entry.
+## How to approach a gap
 
-Exercise: add a business rule only after deciding whether it belongs in the service or input validation.
+1. Read the TODO comment and the whole file around it.
+2. Identify which layer owns the responsibility.
+3. Trace the data entering and leaving that layer.
+4. Implement the smallest useful change.
+5. Add a test where appropriate.
+6. Run the app and verify the acceptance criteria.
+7. Explain why the implementation belongs in that layer.
 
-## 4. Input validation
+## Important safety boundary
 
-Read `validators/waitlist.validator.js` and `middleware/validate-request.js`. Zod validates untrusted JSON at the boundary.
-
-Exercise: return and display field-specific errors in the React form.
-
-## 5. Route and controller
-
-Read `routes/waitlist.routes.js` and `controllers/waitlist.controller.js`. The route wires middleware to a controller. The controller translates service outcomes to HTTP status codes.
-
-Exercise: consider how a visitor could securely view their own entry. Do not create a public endpoint that exposes everyone's email address.
-
-## 6. Express composition
-
-Read `app.js` and `server.js`. The app composes middleware and routes; the entry point starts the listener. This separation supports future automated tests.
-
-## 7. React interface
-
-Read `client/src/main.jsx`, `App.jsx`, and `components/WaitlistForm.jsx`. The page composes the layout; the form owns form state and user interaction.
-
-Exercise: add an optional updates checkbox. Keep it unchecked by default and clearly explain what the visitor is opting into.
-
-## 8. Frontend API boundary
-
-Read `client/src/services/waitlist-api.js`. The component delegates HTTP work to this service.
-
-Exercise: add request cancellation or a timeout and decide how the UI should communicate the outcome.
-
-## 9. Styling and accessibility
-
-Read `client/src/styles.css`. Adjust design tokens first. Preserve contrast, keyboard focus, visible labels, and responsive layout.
-
-## 10. Verify the complete feature
-
-1. Start Express and React in separate terminals.
-2. Submit a valid name/email.
-3. Submit the same email again.
-4. Try an invalid email and too-short name.
-5. Stop Express and observe the client error state.
-6. Check `GET /api/health`.
-
-## Guided extensions
-
-Automated tests, schema migrations, protected administration, email confirmation, consent/unsubscribe management, deployment, and monitoring are intentionally presented as next steps. Each extension should begin with a user need, then be implemented through the appropriate layers.
+The starter intentionally has no public endpoint for listing all registrations. Any future administrative listing must be protected by authentication and authorization before it can expose personal data.
