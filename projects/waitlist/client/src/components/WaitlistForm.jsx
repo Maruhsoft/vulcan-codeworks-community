@@ -22,6 +22,10 @@ export default function WaitlistForm() {
       setForm({ name: "", email: "" });
     } catch (error) {
       setStatus({ type: "error", message: error.message });
+      // TODO (LEARN — REACT STATE):
+      // The API service attaches validation errors to error.fields.
+      // Add field-level error state, render each message beside its input,
+      // and clear a field's error when that field changes.
     }
   }
 
