@@ -27,6 +27,12 @@ export const waitlistRepository = {
     );
   },
 
+  // TODO (LEARN — DATABASE QUERIES):
+  // Implement paginated listing for a future protected admin interface.
+  // Accept a page/limit (or offset/limit), use bound SQL parameters, return
+  // the rows plus a total count, and test empty and multi-page results.
+  // Do not expose this method through the public waitlist route.
+
   // This method is used by the health/administrative learning exercise.
   // Do not expose a list of all email addresses in a public production API.
   list() {
