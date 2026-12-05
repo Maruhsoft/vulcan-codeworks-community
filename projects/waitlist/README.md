@@ -2,22 +2,32 @@
 
 **Author:** Vulcan CodeWorks
 
-A guided full-stack waitlist application. The frontend uses React and Vite; the backend uses Node.js, Express, and SQLite.
+A small, runnable full-stack waitlist application designed for learning by implementation. The core journey already works: a visitor submits a name and email, the API validates the request, the service applies the duplicate-email rule, the repository stores the entry, and the interface displays the outcome.
 
-The project is deliberately small enough to understand, but complete enough to demonstrate a real request moving through a layered application. A visitor submits their name and email, the API validates the request, the service applies the use case, the repository stores the entry, and the UI displays the result.
+This is intentionally **not a finished product**. Source files contain `TODO (LEARN)` markers where participants can implement the next capability without starting from a blank project. The starter must remain runnable as each exercise is completed.
 
 ## Start here
 
-Read the guides in this order:
-
 1. [Clone and setup](docs/GETTING-STARTED.md)
-2. [Architecture](docs/ARCHITECTURE.md)
-3. [Layered architecture](docs/LAYERED-ARCHITECTURE.md)
-4. [User flow](docs/USER-FLOW.md)
-5. [Wireframe](docs/WIREFRAME.md)
-6. [Feature-by-feature implementation](docs/IMPLEMENTATION-GUIDE.md)
-7. [API reference](docs/API-REFERENCE.md)
-8. [Technology learning resources](docs/RESOURCES.md)
+2. [Understand the architecture](docs/ARCHITECTURE.md)
+3. [Follow a request](docs/USER-FLOW.md)
+4. [Work through the guided gaps](docs/LEARNING-EXERCISES.md)
+5. [Review the API](docs/API-REFERENCE.md)
+6. [Explore the technology resources](docs/RESOURCES.md)
+
+## What already works
+
+- React + Vite registration interface
+- Express API with request validation
+- Duplicate email detection
+- SQLite persistence
+- Loading, success, and error feedback
+- Basic security middleware and API rate limiting
+- A small service unit-test example
+
+## What participants implement
+
+The guided gaps cover React state and form errors, API request handling, business rules, database queries and pagination, automated testing, email integration, and protected administration. Each exercise identifies the files to change, the concept to learn, and a way to verify the result.
 
 ## Requirements
 
@@ -54,16 +64,17 @@ Open the URL printed by Vite (normally http://localhost:5173). The API runs on h
 projects/waitlist/
 ├── client/                 # React user interface
 ├── server/                 # Express API and SQLite persistence
-└── docs/                   # Guided learning documentation
+└── docs/                   # Setup, architecture, and guided exercises
 ```
 
 ## Learning conventions
 
-- Follow a request from the route inward: route → controller → service → repository → database.
-- Keep HTTP concerns in controllers and business rules in services.
-- Keep SQL in repositories, not in controllers or React components.
-- Keep secrets and environment-specific values out of source code.
-- Comments explain intent, boundaries, and the next learning step—not obvious syntax.
+- Find a `TODO (LEARN)` marker before changing code.
+- Read the surrounding code and trace the request through each layer.
+- Implement one gap at a time; keep the app runnable.
+- Add or update tests for changed behaviour.
+- Keep HTTP concerns in controllers, business rules in services, and SQL in repositories.
+- Never expose the complete waitlist or its email addresses through a public endpoint.
 
 ## Author
 
